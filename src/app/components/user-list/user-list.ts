@@ -3,9 +3,6 @@ import {UserService} from '../../services/user'
 
 @Component({
   selector: 'app-user-list',
-  //imports: [],
-  //templateUrl: './user-list.html',
-  //styleUrl: './user-list.css',
   standalone: true,
   template:`
     <h2>Lista de Usuarios Reactiva</h2>

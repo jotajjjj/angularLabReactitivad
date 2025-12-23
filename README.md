@@ -1,59 +1,39 @@
-# LabReactividad
+# Laboratorio reactivo con Angular
 
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.0.4.
 
-## Development server
 
-To start a local development server, run:
+Este proyecto es una implementación de una arquitectura frontend moderna utilizando Angular 18+, enfocada en la eficiencia, el manejo de estado reactivo y la seguridad en las comunicaciones HTTP.
 
-```bash
-ng serve
-```
+# Funcionalidades e implementación técnica
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+1. Gestión de estado con Angular Signals
 
-## Code scaffolding
+Esta aplicación usa Signals.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+- Se utiliza el patrón de "Estado Privado / Exposición de solo Lectura" mediante  `computed()`. Esto evita que los componentes muten los datos directamente asegurando una unidireccionalidad de los datos (Single Source of Truth).
 
-```bash
-ng generate component component-name
-```
+2. Consumo de API Asíncrono
+La aplicación se conecta con una API REST externa para la gestión de usuarios.
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- Toda la lógica de comunicación reside en un Servicio Injectable, manteniendo los componentes "delgados" (Lean Components) y dedicacos exclusivamente a la lógica de presentación
 
-```bash
-ng generate --help
-```
+3. Interceptores funcionales (Seguridad)
 
-## Building
+Se implementó un `HttpInterceotorFn` para la manipulación global de peticiones.
 
-To build the project run:
+- El interceptor añade automáticamente un Token de Authorización (JWT) en la cabeceras de cada petición. Esto centraliza la seguridad y evita repetir código en cada llamada HTTP
 
-```bash
-ng build
-```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+4. Nuevo flujo de control (@if / @for)
 
-## Running unit tests
+Se utiliza la sintaxis de control de flujo introducida de las versiones más recientes de Angular.
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+- El uso de @for con la clausula `track` mejora drásticamente el rendimiento del renderizado en el DOM  al identificar de forma única cada elemento, evitando re-renderizados innecesarios.
 
-```bash
-ng test
-```
+# Requisitos
 
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+1. Node.js V20 o superior
+2. Angular CLI
+3. Intalar dependencias `npm install`
+4. Ejecutar el servidor de desarollo `ng serve`
